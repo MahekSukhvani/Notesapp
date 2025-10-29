@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | AppNote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      /* Custom gradient background */
+      background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #7a5a199b, #7b6122);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center">
+
+  <div class="bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl p-8 w-full max-w-md border border-white/20">
+    <h2 class="text-3xl font-extrabold text-gray-100 text-center mb-6">
+      Welcome Back to <span class="text-yellow-300">AppNote</span>
+    </h2>
+
+    <!-- Login Form -->
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {{ msg }}
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-gray-200 font-medium mb-2">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com"
+               class="w-full px-4 py-3 rounded-lg bg-transparent border border-gray-500 text-white placeholder-gray-400 focus:border-yellow-300 focus:ring-2 focus:ring-yellow-300 outline-none transition" required>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-gray-200 font-medium mb-2">Password</label>
+        <input type="password" id="password" name="password" placeholder="********"
+               class="w-full px-4 py-3 rounded-lg bg-transparent border border-gray-500 text-white placeholder-gray-400 focus:border-yellow-300 focus:ring-2 focus:ring-yellow-300 outline-none transition" required>
+      </div>
+
+      <!-- Forgot Password -->
+      <div class="text-right">
+        <a href="#" class="text-yellow-300 hover:underline text-sm">Forgot Password?</a>
+      </div>
+
+      <!-- Login Button -->
+      <button type="submit"
+        class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white py-3 rounded-lg font-semibold hover:from-yellow-500 hover:to-orange-600 transition shadow-lg hover:shadow-yellow-400/40">
+        Log In
+      </button>
+
+      <!-- Social Login Buttons -->
+      <div class="space-y-4 mb-6 mt-6">
+        <a href="{% url 'social:begin' 'google-oauth2' %}" 
+           class="flex items-center justify-center w-full bg-red-500/90 hover:bg-red-600 text-white py-3 rounded-lg font-semibold transition shadow-md hover:shadow-red-400/40">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21.35 11.1h-9.18v2.98h5.3c-.23 1.26-1.4 3.7-5.3 3.7-3.18 0-5.77-2.63-5.77-5.87s2.59-5.87 5.77-5.87c1.81 0 3.03.77 3.73 1.43l2.55-2.47C17.3 3.9 15.05 3 12.17 3 6.99 3 2.9 7.09 2.9 12s4.09 9 9.27 9c5.36 0 8.89-3.76 8.89-9 0-.61-.07-1.21-.21-1.9z"/>
+          </svg>
+          Login with Gmail
+        </a>
+
+        <a href="#" 
+           class="flex items-center justify-center w-full bg-gray-800 hover:bg-gray-900 text-white py-3 rounded-lg font-semibold transition shadow-md hover:shadow-gray-600/50">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.93.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.75-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.52.11-3.17 0 0 .97-.31 3.18 1.19a11.1 11.1 0 012.9-.39c.98.01 1.97.13 2.9.39 2.2-1.5 3.17-1.19 3.17-1.19.63 1.65.23 2.87.11 3.17.75.81 1.2 1.85 1.2 3.11 0 4.43-2.69 5.4-5.25 5.68.42.36.8 1.08.8 2.18 0 1.58-.01 2.85-.01 3.24 0 .31.21.68.8.56A10.51 10.51 0 0023.5 12c0-6.27-5.23-11.5-11.5-11.5z"/>
+          </svg>
+          Login with GitHub
+        </a>
+      </div>
+    </form>
+
+    <!-- Footer -->
+    <p class="text-center text-gray-200 mt-6">Don't have an account?
+      <a href="/signup" class="text-yellow-300 hover:underline font-medium">Sign Up</a>
+    </p>
+  </div>
+
+  <!-- Footer Fixed -->
+  <footer class="fixed bottom-0 w-full text-center text-gray-300 text-sm py-3 bg-black/30 backdrop-blur-md border-t border-white/10">
+    © 2025 AppNote | Designed with 💙 by Mahek Sukhvani
+  </footer>
+
+</body>
+</html>
